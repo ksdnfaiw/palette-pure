@@ -4,7 +4,7 @@ export const submitLead = createServerFn({method:'POST'}).inputValidator(leadSch
  const {website, ...lead} = data;
  if (website) throw new Error('Unable to submit this request.');
  const {supabaseAdmin} = await import('@/integrations/supabase/client.server');
- const {error} = await supabaseAdmin.from('leads').insert(lead);
+ const {error} = await supabaseAdmin.from('leads').insert({...lead,built_up_area:lead.built_up_area??null});
  if(error) throw new Error('Your request could not be saved. Please call us or try again.');
  return {success:true};
 });
