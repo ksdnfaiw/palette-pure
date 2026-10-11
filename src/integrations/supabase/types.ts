@@ -14,7 +14,99 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      career_applications: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          message: string
+          phone: string
+          resume_path: string | null
+          role: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          message: string
+          phone: string
+          resume_path?: string | null
+          role: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          message?: string
+          phone?: string
+          resume_path?: string | null
+          role?: string
+        }
+        Relationships: []
+      }
+      leads: {
+        Row: {
+          built_up_area: string | null
+          company: string
+          created_at: string
+          email: string
+          facility_type: string
+          full_name: string
+          id: string
+          message: string
+          phone: string
+          service_needed: string
+          source: string
+        }
+        Insert: {
+          built_up_area?: string | null
+          company: string
+          created_at?: string
+          email: string
+          facility_type: string
+          full_name: string
+          id?: string
+          message: string
+          phone: string
+          service_needed: string
+          source?: string
+        }
+        Update: {
+          built_up_area?: string | null
+          company?: string
+          created_at?: string
+          email?: string
+          facility_type?: string
+          full_name?: string
+          id?: string
+          message?: string
+          phone?: string
+          service_needed?: string
+          source?: string
+        }
+        Relationships: []
+      }
+      newsletter_subscriptions: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
