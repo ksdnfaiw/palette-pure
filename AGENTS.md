@@ -8,3 +8,9 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Use TanStack file routes with flat dot-separated filenames and route-specific head metadata; preserves SSR and typed navigation.
+- Shared site chrome lives in site-shell and reusable section primitives in site-sections; keeps marketing pages consistent.
+- Define all visual roles and page styles in src/styles.css; central tokens enforce the brand palette.
+- Validate website submissions with shared Zod schemas and store through public server functions; visitor data stays unreadable to anonymous clients.
+- Company content is centralized in src/lib/site-data.ts; prevents contradictory facts across pages.
