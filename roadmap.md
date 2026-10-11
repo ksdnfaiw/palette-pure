@@ -1,9 +1,12 @@
 # JTechno website
-- [ ] Design system using only logo colours and authentic logo.
-- [ ] Home page and shared navigation/footer.
-- [ ] About, services and service detail pages.
-- [ ] Sectors, clientele, projects and project details.
-- [ ] Certifications, careers, insights and articles.
-- [ ] Contact, assessment and privacy pages.
-- [ ] Stored lead, newsletter and career submissions; email depends on verified sending domain.
-- [ ] Metadata, accessibility and desktop/mobile flow checks.
+- [x] Design system using only logo colours and authentic logo.
+- [x] Home page and shared navigation/footer.
+- [x] About, services and service detail pages.
+- [x] Sectors, clientele, projects and project details.
+- [x] Certifications, careers, insights and articles.
+- [x] Contact, assessment and privacy pages.
+- [x] Stored lead, newsletter and career submissions.
+- [ ] Owner email notifications — blocked by missing verified sending domain.
+- [x] Metadata, accessible controls and desktop/mobile flow checks.
+- [ ] Sitemap — requires published public URL.
+- [ ] Verified projects and testimonials — requires company-approved content.
