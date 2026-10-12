@@ -1,6 +1,6 @@
 # JTechno website
-- [ ] Premium site-wide typography, responsive layouts and accessible moving animations.
-- [ ] Final page, navigation and submission verification.
+- [x] Premium site-wide typography, responsive layouts and accessible moving animations.
+- [x] Final page, navigation and submission verification — 27 desktop/mobile pages, real enquiry stored, animation controls verified.
 - [x] Design system using only logo colours and authentic logo.
 - [x] Home page and shared navigation/footer.
 - [x] About, services and service detail pages.
@@ -12,3 +12,5 @@
 - [x] Metadata, accessible controls and desktop/mobile flow checks.
 - [ ] Sitemap — requires published public URL.
 - [ ] Verified projects and testimonials — requires company-approved content.
+- [ ] Privacy retention and legal review — requires company approval.
+- [ ] Remove the clearly labelled launch verification enquiry — backend diagnostics are read-only.
