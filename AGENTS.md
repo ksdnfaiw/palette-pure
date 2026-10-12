@@ -14,3 +14,4 @@
 - Define all visual roles and page styles in src/styles.css; central tokens enforce the brand palette.
 - Validate website submissions with shared Zod schemas and store through public server functions; visitor data stays unreadable to anonymous clients.
 - Company content is centralized in src/lib/site-data.ts; prevents contradictory facts across pages.
+- Site-wide movement is managed by SiteMotion with route-aware observers and reduced-motion support; keeps transitions accessible without hiding server-rendered content.
