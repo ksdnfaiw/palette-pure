@@ -1,4 +1,6 @@
 # JTechno website
+- [ ] Premium site-wide typography, responsive layouts and accessible moving animations.
+- [ ] Final page, navigation and submission verification.
 - [x] Design system using only logo colours and authentic logo.
 - [x] Home page and shared navigation/footer.
 - [x] About, services and service detail pages.
