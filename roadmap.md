@@ -1,4 +1,5 @@
 # JTechno website
+- [ ] Final launch pass: Geist, authentic client logos, smooth section animations, responsive and SEO checks.
 - [x] Premium site-wide typography, responsive layouts and accessible moving animations.
 - [x] Final page, navigation and submission verification — 27 desktop/mobile pages, real enquiry stored, animation controls verified.
 - [x] Design system using only logo colours and authentic logo.
