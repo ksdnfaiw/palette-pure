@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import dell from '@/assets/client-dell.svg.asset.json';
 import dxc from '@/assets/client-dxc.png.asset.json';
-import ey from '@/assets/client-ey.svg.asset.json';
+import ey from '@/assets/client-ey-logo.svg.asset.json';
 import jll from '@/assets/client-jll.svg.asset.json';
 import knightFrank from '@/assets/client-knight-frank.svg.asset.json';
 import wipro from '@/assets/client-wipro.svg.asset.json';
