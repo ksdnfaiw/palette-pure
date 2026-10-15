@@ -13,7 +13,6 @@ export function SiteMotion({ children }: { children: ReactNode }) {
     const root = content.current;
     if (!root) return;
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (preference.matches) return;
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -22,13 +21,18 @@ export function SiteMotion({ children }: { children: ReactNode }) {
         }
       });
     }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-    root.querySelectorAll('.section-heading, .about-photo, .about-copy, .service-card, .pillar-grid > div, .process-item, .project-card, .cert-card, .sector-tile, .testimonial-layout > div, .faq-grid > div, .contact-grid > *, .two-col > *, .timeline > div, .sector-detail').forEach(element => {
+    const prepare = () => root.querySelectorAll('.section-heading, .about-photo, .about-copy, .service-card, .pillar-grid > div, .process-item, .project-card, .cert-card, .sector-tile, .testimonial-layout > div, .faq-grid > div, .contact-grid > *, .two-col > *, .timeline > div, .sector-detail').forEach(element => {
+      if (element.classList.contains('scroll-reveal')) return;
       element.classList.add('scroll-reveal');
-      observer.observe(element);
+      if (preference.matches || element.getBoundingClientRect().top < window.innerHeight) element.classList.add('is-visible');
+      else observer.observe(element);
     });
+    prepare();
+    const updates = new MutationObserver(prepare);
+    updates.observe(root, { childList: true, subtree: true });
     const revealAll = () => root.querySelectorAll('.scroll-reveal').forEach(element => element.classList.add('is-visible'));
     preference.addEventListener('change', revealAll);
-    return () => { observer.disconnect(); revealAll(); preference.removeEventListener('change', revealAll); };
+    return () => { updates.disconnect(); observer.disconnect(); revealAll(); preference.removeEventListener('change', revealAll); };
   }, [pathname]);
 
   useEffect(() => {

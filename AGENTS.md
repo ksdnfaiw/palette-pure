@@ -15,3 +15,4 @@
 - Validate website submissions with shared Zod schemas and store through public server functions; visitor data stays unreadable to anonymous clients.
 - Company content is centralized in src/lib/site-data.ts; prevents contradictory facts across pages.
 - Site-wide movement is managed by SiteMotion with route-aware observers and reduced-motion support; keeps transitions accessible without hiding server-rendered content.
+- Render client branding through the shared ClientLogo with verified asset pointers and text fallbacks; prevents fake branding and broken images across pages.
