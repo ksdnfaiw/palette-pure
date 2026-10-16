@@ -15,7 +15,7 @@ const logos: Record<string, string> = {
 export function ClientLogo({ name }: { name: string }) {
   const [failed, setFailed] = useState(false);
   const src = logos[name];
-  return <div className="client-logo">
+  return <div className="client-logo" data-brand={name}>
     {src && !failed
       ? <img src={src} alt={name} width={130} height={52} loading="lazy" onError={() => setFailed(true)} />
       : <span>{name}</span>}

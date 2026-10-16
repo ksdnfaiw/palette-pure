@@ -12,7 +12,22 @@ import engineers from '@/assets/engineers.jpg';
 export const images:Record<string,string>={control,campus,engineers};
 export function SectionHeading({eyebrow,title,children,description}:{eyebrow:string;title:string;children?:ReactNode;description?:string}) {return <div className="section-heading"><div><div className="eyebrow">{eyebrow}</div><h2>{title}</h2></div>{description?<p>{description}</p>:children}</div>}
 export function AssessmentButton({label='Request a Site Assessment'}:{label?:string}){return <Button asChild variant="brand" size="lg"><Link to="/request-assessment">{label}<ArrowUpRight/></Link></Button>}
-export function ClientMarquee(){const [paused,setPaused]=useState(false);return <div className="trust-bar"><div className="container"><div className="trust-label">TRUSTED BY<br/> TEAMS AT</div><div className="client-track" aria-label="Our clients"><div className={`client-marquee-inner ${paused?'marquee-paused':''}`}>{[...clients,...clients].map((client,i)=><div key={`${client}-${i}`} aria-hidden={i>=clients.length?true:undefined}><ClientLogo name={client}/></div>)}</div></div><Button variant="ghost" size="icon" className="marquee-toggle" aria-label={paused?'Resume client animation':'Pause client animation'} title={paused?'Resume client animation':'Pause client animation'} aria-pressed={paused} onClick={()=>setPaused(!paused)}>{paused?<Play size={14}/>:<Pause size={14}/>}</Button></div></div>}
+export function ClientMarquee(){
+ const [paused,setPaused]=useState(false);
+ const [visible,setVisible]=useState(true);
+ const track=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  const element=track.current;
+  if(!element)return;
+  let inView=true;
+  const update=()=>setVisible(inView&&!document.hidden);
+  const observer=new IntersectionObserver(entries=>{inView=entries.some(entry=>entry.isIntersecting);update()});
+  observer.observe(element);
+  document.addEventListener('visibilitychange',update);
+  return()=>{observer.disconnect();document.removeEventListener('visibilitychange',update)};
+ },[]);
+ return <div className="trust-bar"><div className="container"><div className="trust-label">TRUSTED BY<br/> TEAMS AT</div><div ref={track} className="client-track" aria-label="Our clients"><div className={`client-marquee-inner ${paused||!visible?'marquee-paused':''}`}>{[0,1].map(copy=><div className="client-marquee-group" key={copy} aria-hidden={copy===1?true:undefined}>{clients.map(client=><ClientLogo key={client} name={client}/>)}</div>)}</div></div><Button variant="ghost" size="icon" className="marquee-toggle" aria-label={paused?'Resume client animation':'Pause client animation'} title={paused?'Resume client animation':'Pause client animation'} aria-pressed={paused} onClick={()=>setPaused(!paused)}>{paused?<Play size={14}/>:<Pause size={14}/>}</Button></div></div>
+}
 
 export function CountUp({value}:{value:number}){const [number,setNumber]=useState(value);const ref=useRef<HTMLSpanElement>(null);useEffect(()=>{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const el=ref.current;if(!el)return;let frame=0;const observer=new IntersectionObserver(entries=>{if(!entries[0]?.isIntersecting)return;observer.disconnect();const start=performance.now();function tick(now:number){const progress=Math.min((now-start)/1100,1);setNumber(Math.round(value*(1-Math.pow(1-progress,3))));if(progress<1)frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)},{threshold:.4});observer.observe(el);return()=>{observer.disconnect();cancelAnimationFrame(frame)}},[value]);return <span ref={ref}>{number}</span>}
 export function StatsBand(){return <section className="stats-band" aria-label="JTechno in numbers"><div className="container stats-grid">{stats.map(s=><div className="stats-cell" key={s.label}><strong><CountUp value={s.value}/><em>{s.suffix}</em></strong><p>{s.label}</p></div>)}</div></section>}
