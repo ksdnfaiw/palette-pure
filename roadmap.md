@@ -1,4 +1,5 @@
 # JTechno website
+- [ ] Refine section alignment, normalized brand-logo sizing, seamless motion and search infrastructure; verify desktop and phone layouts.
 - [x] Final launch pass: Geist, six authentic client logos with safe text fallbacks, smooth section animations, five-screen-size and SEO foundation checks.
 - [x] Premium site-wide typography, responsive layouts and accessible moving animations.
 - [x] Final page, navigation and submission verification — 27 desktop/mobile pages, real enquiry stored, animation controls verified.
