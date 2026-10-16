@@ -16,3 +16,5 @@
 - Company content is centralized in src/lib/site-data.ts; prevents contradictory facts across pages.
 - Site-wide movement is managed by SiteMotion with route-aware observers and reduced-motion support; keeps transitions accessible without hiding server-rendered content.
 - Render client branding through the shared ClientLogo with verified asset pointers and text fallbacks; prevents fake branding and broken images across pages.
+- The client marquee uses two identical fixed-width groups and pauses offscreen; exact group widths keep its loop seamless without unnecessary background work.
+- Generate social metadata and breadcrumb structured data through shared pageHead helpers; public URLs and sitemap setup wait for a known published domain rather than using preview hosts.
