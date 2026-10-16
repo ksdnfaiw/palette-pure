@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
-import { services, pageHead } from '@/lib/site-data';
+import { services, pageHead, breadcrumbScript } from '@/lib/site-data';
 import { PageHero, CheckList, ServiceCard, ProcessSection, FAQSection, CTABand } from '@/components/site-sections';
 import { LeadForm } from '@/components/lead-form';
 export const Route=createFileRoute('/services/$slug')({loader:({params})=>{const service=services.find(s=>s.slug===params.slug);if(!service)throw notFound();const {icon,...serializableService}=service;return serializableService},head:({loaderData,params})=>({...pageHead(loaderData?.name??'Service unavailable',loaderData?.description??'Explore JTechno facility maintenance services.',`/services/${params.slug}`),scripts:loaderData?[{type:'application/ld+json',children:JSON.stringify({'@context':'https://schema.org','@type':'Service',name:loaderData.name,description:loaderData.description,provider:{'@type':'Organization',name:'JTechno Associates'},areaServed:'Karnataka'})}]:[]}),component:Service});
