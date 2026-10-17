@@ -17,4 +17,6 @@
 - Site-wide movement is managed by SiteMotion with route-aware observers and reduced-motion support; keeps transitions accessible without hiding server-rendered content.
 - Render client branding through the shared ClientLogo with verified asset pointers and text fallbacks; prevents fake branding and broken images across pages.
 - The client marquee uses two identical fixed-width groups and pauses offscreen; exact group widths keep its loop seamless without unnecessary background work.
-- Generate social metadata and breadcrumb structured data through shared pageHead helpers; public URLs and sitemap setup wait for a known published domain rather than using preview hosts.
+- Generate social metadata and breadcrumb structured data through shared pageHead helpers; never use preview hosts as public search URLs.
+- Derive sitemap static URLs from required route staticData.sitemap decisions and dynamic URLs from the same public site-data collections; keeps all discoverable pages synchronized without a manual static list.
+- Normalize router URLs without trailing slashes to match leaf canonical paths and prevent duplicate sitemap entries.
