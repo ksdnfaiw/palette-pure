@@ -21,6 +21,7 @@ import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as RequestAssessmentRouteImport } from './routes/request-assessment'
 import { Route as SectorsRouteImport } from './routes/sectors'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
 import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
@@ -88,6 +89,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InsightsIndexRoute = InsightsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -132,6 +138,7 @@ export interface FileRoutesByFullPath {
   '/request-assessment': typeof RequestAssessmentRoute
   '/sectors': typeof SectorsRoute
   '/services': typeof ServicesRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -149,6 +156,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/request-assessment': typeof RequestAssessmentRoute
   '/sectors': typeof SectorsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -170,6 +178,7 @@ export interface FileRoutesById {
   '/request-assessment': typeof RequestAssessmentRoute
   '/sectors': typeof SectorsRoute
   '/services': typeof ServicesRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -192,6 +201,7 @@ export interface FileRouteTypes {
     | '/request-assessment'
     | '/sectors'
     | '/services'
+    | '/sitemap.xml'
     | '/insights/$slug'
     | '/projects/$slug'
     | '/services/$slug'
@@ -209,6 +219,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/request-assessment'
     | '/sectors'
+    | '/sitemap.xml'
     | '/insights/$slug'
     | '/projects/$slug'
     | '/services/$slug'
@@ -229,6 +240,7 @@ export interface FileRouteTypes {
     | '/request-assessment'
     | '/sectors'
     | '/services'
+    | '/sitemap.xml'
     | '/insights/$slug'
     | '/projects/$slug'
     | '/services/$slug'
@@ -250,6 +262,7 @@ export interface RootRouteChildren {
   RequestAssessmentRoute: typeof RequestAssessmentRoute
   SectorsRoute: typeof SectorsRoute
   ServicesRoute: typeof ServicesRouteWithChildren
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -336,6 +349,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/insights/': {
@@ -438,6 +458,7 @@ const rootRouteChildren: RootRouteChildren = {
   RequestAssessmentRoute: RequestAssessmentRoute,
   SectorsRoute: SectorsRoute,
   ServicesRoute: ServicesRouteWithChildren,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
