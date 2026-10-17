@@ -12,7 +12,8 @@
 - [x] Stored lead, newsletter and career submissions.
 - [ ] Owner email notifications — blocked by missing verified sending domain.
 - [x] Metadata, accessible controls and desktop/mobile flow checks.
-- [ ] Generate and verify router-derived sitemap for https://technoassociates.in; live verification requires domain connection and publication.
+- [x] Generate router-derived sitemap for https://technoassociates.in; verified XML, all 27 public destinations, robots.txt and five automated assertions.
+- [ ] Verify live sitemap — domain is not connected to this project and project is unpublished; current public sitemap returns 404.
 - [ ] Verified projects and testimonials — requires company-approved content.
 - [ ] Privacy retention and legal review — requires company approval.
 - [ ] Remove the clearly labelled launch verification enquiry — backend diagnostics are read-only.
