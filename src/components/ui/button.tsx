@@ -10,7 +10,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
-        brand: "bg-brand-orange text-brand-ink hover:bg-brand-orange/90 rounded-full font-semibold shadow-none",
+        brand:
+          "bg-brand-orange text-brand-ink hover:bg-brand-orange/90 rounded-full font-semibold shadow-none",
         hero: "border border-inverse/40 bg-transparent text-inverse hover:bg-inverse/10 rounded-full shadow-none",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
