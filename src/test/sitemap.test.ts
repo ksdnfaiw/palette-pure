@@ -2,8 +2,12 @@ import { describe, expect, it } from "vitest";
 import { getRouter } from "@/router";
 import { publicSitemapEntries } from "@/lib/sitemap-content";
 import { SITEMAP_ORIGIN, sitemapXML } from "@/lib/sitemap";
+import { pageHead } from '@/lib/site-data';
 
 describe("Public sitemap", () => {
+  it('uses the selected public domain for each page canonical', () => {
+    expect(pageHead('Contact','Contact our team','/contact').links[0]?.href).toBe('https://technoassociates.in/contact');
+  });
   it("uses the owner-selected technoassociates.in domain", () => {
     expect(SITEMAP_ORIGIN).toBe("https://technoassociates.in");
     expect(sitemapXML(SITEMAP_ORIGIN, [{ path: "/contact" }])).toContain("<loc>https://technoassociates.in/contact</loc>");
