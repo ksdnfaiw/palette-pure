@@ -1,5 +1,6 @@
 # JTechno website
 
+- [ ] Apply today's approved company updates: logo/legal name, workforce and client figures, career contact, sectors, map markers, homepage updates link, and management-team section pending supplied profiles/photos.
 - [ ] Complete final functionality, production image hosting, screen-size tests, security checks and requested publication.
 - [x] Refine section alignment, normalized brand-logo sizing, seamless motion and search infrastructure; verified five screen widths, motion pause/reduced motion, and metadata/breadcrumbs on all 27 public pages.
 - [x] Final launch pass: Geist, six authentic client logos with safe text fallbacks, smooth section animations, five-screen-size and SEO foundation checks.
